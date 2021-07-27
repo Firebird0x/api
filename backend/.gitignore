@@ -164,4 +164,4 @@ cython_debug/
 dev.env
 prod.env
 .moonstream
-.env
+.venv
