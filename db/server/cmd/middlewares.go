@@ -45,6 +45,7 @@ func corsMiddleware(next http.Handler) http.Handler {
 			w.Header().Set("Access-Control-Allow-Methods", "GET,OPTIONS")
 			// Credentials are cookies, authorization headers, or TLS client certificates
 			w.Header().Set("Access-Control-Allow-Credentials", "true")
+			w.Header().Set("Access-Control-Allow-Headers", "Authorization")
 		}
 		next.ServeHTTP(w, r)
 	})
