@@ -1,4 +1,4 @@
-module bugout.dev/app-node-balancer
+module github.com/bugout-dev/moonstream/nodes/node_balancer
 
 go 1.17
 

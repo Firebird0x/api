@@ -12,10 +12,10 @@ import (
 	"net/url"
 	"sync/atomic"
 
-	configs "bugout.dev/app-node-balancer/configs"
+	configs "github.com/bugout-dev/moonstream/nodes/node_balancer/configs"
 )
 
-// Main variable of pool of blockchains which contains pool of nodes 
+// Main variable of pool of blockchains which contains pool of nodes
 // for each blockchain we work during session.
 var blockchainPool BlockchainPool
 

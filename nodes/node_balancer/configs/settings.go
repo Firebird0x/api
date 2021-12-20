@@ -38,6 +38,10 @@ var MOONSTREAM_NODES_SERVER_PORT = os.Getenv("MOONSTREAM_NODES_SERVER_PORT")
 
 // Return list of NodeConfig structures
 func (nc *NodeConfigList) InitNodeConfigList() {
+	if MOONSTREAM_NODES_SERVER_PORT == "" || MOONSTREAM_NODE_ETHEREUM_A_IPC_ADDR == "" || MOONSTREAM_NODE_ETHEREUM_B_IPC_ADDR == "" || MOONSTREAM_NODE_ETHEREUM_IPC_PORT == "" || MOONSTREAM_NODE_POLYGON_A_IPC_ADDR == "" || MOONSTREAM_NODE_POLYGON_B_IPC_ADDR == "" || MOONSTREAM_NODE_POLYGON_IPC_PORT == "" {
+		log.Fatal("Some of environment variables not set")
+	}
+
 	// Define available blockchain nodes
 	blockchainConfigList := make([]BlockchainConfig, 0, 2)
 	blockchainConfigList = append(blockchainConfigList, BlockchainConfig{

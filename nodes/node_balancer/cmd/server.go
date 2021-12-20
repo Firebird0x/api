@@ -13,8 +13,8 @@ import (
 	"net/url"
 	"time"
 
-	configs "bugout.dev/app-node-balancer/configs"
 	humbug "github.com/bugout-dev/humbug/go/pkg"
+	configs "github.com/bugout-dev/moonstream/nodes/node_balancer/configs"
 	"github.com/google/uuid"
 )
 
@@ -94,11 +94,18 @@ func InitServer() {
 	var listeningPort string
 	var enableHealthCheck bool
 	var enableDebug bool
+	var showVersion bool
 	flag.StringVar(&listeningAddr, "host", "127.0.0.1", "Server listening address")
 	flag.StringVar(&listeningPort, "port", "8544", "Server listening port")
 	flag.BoolVar(&enableHealthCheck, "healthcheck", false, "To enable healthcheck ser healthcheck flag")
 	flag.BoolVar(&enableDebug, "debug", false, "To enable debug mode with extended log set debug flag")
+	flag.BoolVar(&showVersion, "version", false, "Print version")
 	flag.Parse()
+
+	if showVersion {
+		fmt.Printf("Node balancer version: v%s\n", configs.NODE_BALANCER_VERSION)
+		return
+	}
 
 	// Configure Humbug reporter to handle errors
 	var err error

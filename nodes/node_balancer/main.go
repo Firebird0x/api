@@ -1,7 +1,7 @@
 package main
 
 import (
-	"bugout.dev/app-node-balancer/cmd"
+	"github.com/bugout-dev/moonstream/nodes/node_balancer/cmd"
 )
 
 func main() {
